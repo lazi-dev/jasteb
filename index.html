@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEBSITE ORDER JASTEB BY LAZI</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Consolas', monospace; }
+        body { background-color: #000; height: 100vh; display: flex; justify-content: center; align-items: center; overflow: hidden; color: #fff; }
+
+        /* LATAR BELAKANG VIDEO */
+        #wadah-video {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+            transform: translateZ(0);
+        }
+        
+        #video-utama {
+            width: 100%; height: 100%; object-fit: cover; 
+            filter: brightness(60%);
+            will-change: transform;
+        }
+
+        /* KARTU PESANAN - TRANSPARAN 25% */
+        .kartu-pesan {
+            background-color: rgba(0, 0, 0, 0.25); 
+            padding: 25px; 
+            border: 1px solid rgba(0, 255, 204, 0.4); 
+            width: 95%; max-width: 480px;
+            backdrop-filter: blur(12px); 
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 0 40px rgba(0, 255, 204, 0.2);
+            border-radius: 20px;
+            z-index: 10;
+            max-height: 95vh;
+            overflow-y: auto;
+        }
+
+        /* Scrollbar Halus untuk Kartu */
+        .kartu-pesan::-webkit-scrollbar { width: 5px; }
+        .kartu-pesan::-webkit-scrollbar-thumb { background: #00ffcc; border-radius: 10px; }
+
+        h2 { color: #00ffcc; margin-bottom: 15px; letter-spacing: 3px; text-transform: uppercase; text-shadow: 0 0 10px #00ffcc; text-align: center; }
+
+        input, select {
+            width: 100%; padding: 12px; margin: 8px 0;
+            background: rgba(0, 0, 0, 0.6); 
+            border: 1px solid rgba(0, 255, 204, 0.3); 
+            color: #fff; outline: none;
+            border-radius: 8px;
+        }
+
+        button {
+            width: 100%; padding: 15px; margin: 10px 0;
+            background: #00ffcc; border: none; color: #000;
+            font-weight: bold; cursor: pointer; text-transform: uppercase;
+            border-radius: 8px; transition: 0.3s;
+        }
+
+        button:hover { background: #fff; box-shadow: 0 0 25px #00ffcc; }
+
+        /* KOTAK INFORMASI */
+        .info-box {
+            margin-top: 15px;
+            text-align: left;
+            font-size: 0.75rem;
+            line-height: 1.5;
+            border-top: 1px solid rgba(0, 255, 204, 0.2);
+            padding-top: 10px;
+        }
+
+        .jasteb-box {
+            background: rgba(0, 255, 204, 0.05);
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 3px solid #00ffcc;
+        }
+
+        .jasteb-box b { color: #00ffcc; display: block; margin-bottom: 3px; }
+
+        .note { color: #ffeb3b; font-weight: bold; margin-bottom: 8px; display: block; }
+
+        .metode-bayar {
+            background: rgba(0, 255, 204, 0.1);
+            padding: 8px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            border: 1px dashed #00ffcc;
+            text-align: center;
+        }
+
+        .cara-cek b { color: #00ffcc; display: block; margin-bottom: 3px; text-decoration: underline; }
+
+        #catatan-sistem { text-align: center; font-size: 0.7rem; color: #00ffcc; margin-top: 5px; }
+    </style>
+</head>
+<body onclick="aktifkanSuara()">
+
+    <div id="wadah-video">
+        <video autoplay muted loop playsinline preload="auto" id="video-utama">
+            <source src="https://files.catbox.moe/kh91gj.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <div class="kartu-pesan">
+        <h2>ORDER JASTEB BY LAZI</h2>
+        
+        <input type="email" id="email-user" placeholder="MASUKKAN GMAIL ANDA (WAJIB DI ISI)" required autocomplete="off">
+        
+        <select id="pilihan-produk">
+            <option value="" disabled selected>LIST JASTEB </option>
+            <option value="30+RESS - 1K">30+RESS - 1K</option>
+            <option value="70+RESS - 2K">70+RESS - 2K</option>
+            <option value="100+RESS - 5K">100+RESS - 5K</option>
+            <option value="170+RESS - 7K">170+RESS - 7K</option>
+            <option value="250+RESS - 10K">250+RESS - 10K</option>
+            <option value="340+RESS - 13K">340+RESS - 13K</option>
+            <option value="460+RESS - 14K">460+RESS - 14K</option>
+            <option value="540+RESS - 16K">540+RESS - 16K</option>
+            <option value="670+RESS - 18K">670+RESS - 18K</option>
+            <option value="790+RESS - 20K">790+RESS - 20K</option>
+            <option value="860+RESS - 23K">860+RESS - 23K</option>
+            <option value="990+RESS - 25K">990+RESS - 25K</option>
+        </select>
+        
+        <button onclick="eksekusi()">KONFIRMASI PESANAN</button>
+        <p id="catatan-sistem"></p>
+
+        <div class="info-box">
+            <div class="jasteb-box">
+                <b>APA ITU JASTEB?</b>
+                Jasteb adalah pesan yang akan dikirimkan ke spam Gmailmu secara otomatis. Di dalam pesan itu ada email dan password secara acak, benar atau salah itu tergantung kehokianmu.
+            </div>
+
+            <span class="note">⚠️ PEMBELIAN DI ATAS 10K DAPAT BONUS!</span>
+            
+            <div class="metode-bayar">
+                <b>PEMBAYARAN:</b> DANA / OVO / GOPAY / QRIS
+            </div>
+
+            <div class="cara-cek">
+                <b>CARA CEK RESS:</b>
+                1. Buka Gmail > 2. Titik Tiga Pojok Kiri Atas > 3. Folder Spam.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const video = document.getElementById('video-utama');
+
+        function aktifkanSuara() {
+            if (video.muted) {
+                video.muted = false;
+                video.play();
+            }
+        }
+
+        function eksekusi() {
+            const email = document.getElementById('email-user').value;
+            const produk = document.getElementById('pilihan-produk').value;
+            const status = document.getElementById('catatan-sistem');
+            
+            const nomorOwner = "6288216444856"; 
+
+            if(!email || !produk) {
+                alert("Lengkapi data sebelum konfirmasi!");
+                return;
+            }
+
+            status.innerText = "> MENYIAPKAN PENGIRIMAN...";
+            
+            setTimeout(() => {
+                const teksPesan = `*PESANAN RESS BARU*%0A-----------------------%0A*Gmail:* ${email}%0A*Paket:* ${produk}%0A*Status:* Menunggu Pembayaran%0A-----------------------`;
+                const urlWA = `https://api.whatsapp.com/send?phone=${nomorOwner}&text=${teksPesan}`;
+                
+                window.open(urlWA, '_blank');
+                status.innerText = "> BERHASIL TERKIRIM.";
+            }, 800);
+        }
+    </script>
+</body>
+</html>
